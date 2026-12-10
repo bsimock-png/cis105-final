@@ -20,6 +20,26 @@ inventory = [
     {"item": "Espresso Beans 1lb", "stock": 22, "reorder_at": 8},
     {"item": "French Press",       "stock": 3,  "reorder_at": 5},
 ]
+def calculate_total(order):
+    subtotal = order["qty"] * order["price"]
+
+    if order["member"]:
+        subtotal = subtotal - subtotal * DISCOUNT
+
+    total = subtotal + subtotal * TAX
+
+    return total
+
+# ---------- Customer Search ----------
+
+def find_orders(customer):
+    results = []
+
+    for order in orders:
+        if customer.lower() in order["customer"].lower():
+            results.append(order)
+
+    return results
 
 # ---------- Daily totals ----------
 grand_total = 0
